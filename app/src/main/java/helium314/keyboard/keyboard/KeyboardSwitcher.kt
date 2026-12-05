@@ -269,8 +269,8 @@ class KeyboardSwitcher private constructor() : KeyboardState.SwitchActions {
         mState?.onResetKeyboardStateToAlphabet(currentAutoCapsState, currentRecapitalizeState)
     }
 
-    fun clearTransientShiftState() {
-        mState?.clearTransientShiftState()
+    fun clearTransientShiftState(resetCapsLock: Boolean = false) {
+        mState?.clearTransientShiftState(resetCapsLock)
     }
 
     // A secondary view may have been shown directly, without changing the keyboard state.

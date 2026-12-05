@@ -78,4 +78,27 @@ class KeyboardStateShiftTest {
         assertTrue("Shift lock MUST be preserved across input restarts", keyboardState.isAlphabetShiftLocked)
         assertTrue("Alphabet should remain shifted when locked", keyboardState.isAlphabetShifted)
     }
+    @Test
+    fun fleksyClearsSavedCapsLockForDifferentField() {
+        keyboardState.setCapsLock(true)
+        keyboardState.onSaveKeyboardState()
+        keyboardState.clearTransientShiftState(resetCapsLock = true)
+        keyboardState.onLoadKeyboard(Constants.TextUtils.CAP_MODE_OFF, null, false)
+        assertFalse(keyboardState.isAlphabetShiftLocked)
+        assertFalse(keyboardState.isAlphabetShifted)
+        assertFalse(doubleTapTimerRunning)
+    }
+
+    @Test
+    fun fleksyClearsCapsLockSavedWhileViewingSymbols() {
+        keyboardState.setCapsLock(true)
+        keyboardState.onPressKey(KeyCode.SYMBOL_ALPHA, true, Constants.TextUtils.CAP_MODE_OFF, null)
+        keyboardState.onReleaseKey(KeyCode.SYMBOL_ALPHA, false, Constants.TextUtils.CAP_MODE_OFF, null)
+        keyboardState.onSaveKeyboardState()
+        keyboardState.clearTransientShiftState(resetCapsLock = true)
+        keyboardState.onLoadKeyboard(Constants.TextUtils.CAP_MODE_OFF, null, false)
+        keyboardState.onResetKeyboardStateToAlphabet(Constants.TextUtils.CAP_MODE_OFF, null)
+        assertFalse(keyboardState.isAlphabetShiftLocked)
+    }
+
 }

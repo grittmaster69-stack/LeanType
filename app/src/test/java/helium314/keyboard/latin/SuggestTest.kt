@@ -52,6 +52,27 @@ class SuggestTest {
             .edit { putBoolean(Settings.PREF_AUTO_CORRECTION, true) } // need to enable, off by default
     }
 
+    @Test fun fleksyRejectsLearnedCapsForNormalTyping() {
+        for ((typed, candidate) in listOf("hello" to "HELLO", "Hello" to "HELLO",
+            "hellp" to "HELLO", "Hellp" to "HELLO", "plc" to "PLC")) {
+            val result = shouldBeAutoCorrected(
+                typed, listOf(suggestion(candidate, 1500000, Locale.ENGLISH)),
+                null, null, Locale.ENGLISH, thresholdVeryAggressive
+            )
+            assertEquals(false, result.last(), typed)
+        }
+    }
+
+    @Test fun fleksyStillCorrectsNormalCaseTypos() {
+        for ((typed, candidate) in listOf("hellp" to "hello", "Hellp" to "Hello")) {
+            val result = shouldBeAutoCorrected(
+                typed, listOf(suggestion(candidate, 1500000, Locale.ENGLISH)),
+                null, null, Locale.ENGLISH, thresholdVeryAggressive
+            )
+            assertEquals(true, result.last(), typed)
+        }
+    }
+
     @Test fun fleksyCorrectsASingleStrayInteriorDigit() {
         val result = shouldBeAutoCorrected(
             "Disas9mbled", listOf(suggestion("Disassembled", 1500000, Locale.ENGLISH)),

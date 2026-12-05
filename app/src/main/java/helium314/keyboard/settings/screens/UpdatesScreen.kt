@@ -160,6 +160,16 @@ fun UpdatesScreen(
                     .padding(innerPadding)
                     .padding(vertical = 8.dp)
             ) {
+                if (AppUpdatesManager.IS_PERSONAL_BUILD) {
+                    Text(
+                        text = "Personal Fleksy build ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}). " +
+                            "Install custom signed updates over this app to keep your settings. " +
+                            "Original LeanType releases do not include these keyboard changes. " +
+                            "The update check below checks installed plugins only.",
+                        modifier = Modifier.padding(16.dp),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
                 // Section 1: App Updates (OMITTED entirely on offline flavor)
                 if (isOnlineFlavor) {
                     // Minimal Update Indicator Banner if update is available

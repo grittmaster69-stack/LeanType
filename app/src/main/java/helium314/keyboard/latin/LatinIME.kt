@@ -901,7 +901,7 @@ class LatinIME : InputMethodService(),
         if (isDifferentTextField) {
             mainKeyboardView.closing()
             inputLogic.suggest.setAutoCorrectionThreshold(currentSettingsValues.mAutoCorrectionThreshold)
-            switcher.clearTransientShiftState()
+            switcher.clearTransientShiftState(resetCapsLock = true)
             switcher.reloadMainKeyboard()
             if (needToCallLoadKeyboardLater) switcher.saveKeyboardState()
         } else if (restarting) {

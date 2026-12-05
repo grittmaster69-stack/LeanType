@@ -374,6 +374,11 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
         suggestion: String, wasAutoCapitalized: Boolean, ngramContext: NgramContext,
         timeStampInSeconds: Long, blockPotentiallyOffensive: Boolean
     ) {
+        // Caps Lock is presentation, not a request to remember a spelling. Explicit
+        // personal-dictionary additions (including swipe-up) still keep their exact case.
+        if (suggestion.splitOnWhitespace().any { word ->
+                word.count { it.isUpperCase() } >= 2 && word.none { it.isLowerCase() }
+            }) return
         if (isBlacklisted(suggestion)) return
         // Update the spelling cache before learning. Words that are not yet added to user history
         // and appear in no other language model are not considered valid.

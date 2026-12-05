@@ -526,7 +526,14 @@ class KeyboardState(private val switchActions: SwitchActions) {
         clearTransientShiftState()
     }
 
-    fun clearTransientShiftState() {
+    fun clearTransientShiftState(resetCapsLock: Boolean = false) {
+        if (resetCapsLock) {
+            prevMainKeyboardWasShiftLocked = false
+            savedKeyboardState.isAlphabetShiftLocked = false
+            savedKeyboardState.shiftMode = ShiftMode.UNSHIFT
+            setShiftLocked(false)
+            alphabetShiftState.setShiftLocked(false)
+        }
         isInDoubleTapShiftKey = false
         isInAlphabetUnshiftedFromShifted = false
         switchActions.cancelDoubleTapShiftKeyTimer()

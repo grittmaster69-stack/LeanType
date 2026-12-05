@@ -44,6 +44,8 @@ data class PluginUpdateStatus(
 )
 
 object AppUpdatesManager {
+    // This fork uses a separate permanent signing key and receives custom APK updates.
+    const val IS_PERSONAL_BUILD = true
     private const val TAG = "AppUpdatesManager"
     const val PREF_AUTO_CHECK = "pref_auto_check_updates"
     const val PREF_FREQUENCY = "pref_auto_check_updates_frequency"
@@ -151,7 +153,7 @@ object AppUpdatesManager {
     )
 
     fun hasAppUpdate(context: Context): Boolean {
-        if (BuildConfig.FLAVOR != "standard") return false
+        if (BuildConfig.FLAVOR != "standard" || IS_PERSONAL_BUILD) return false
         return context.prefs().getBoolean(PREF_APP_UPDATE_AVAILABLE, false)
     }
 
@@ -179,7 +181,7 @@ object AppUpdatesManager {
     }
 
     fun getAppLatestVersion(context: Context): String? {
-        if (BuildConfig.FLAVOR != "standard") return null
+        if (BuildConfig.FLAVOR != "standard" || IS_PERSONAL_BUILD) return null
         return context.prefs().getString(PREF_APP_LATEST_TAG, null)
     }
 
@@ -219,7 +221,7 @@ object AppUpdatesManager {
         if (BuildConfig.FLAVOR != "standard") return Pair(false, emptyList())
         return withContext(Dispatchers.IO) {
             val appUpdateDeferred = async {
-                fetchLatestTag(Links.GITHUB_RELEASES_API)
+                if (IS_PERSONAL_BUILD) null else fetchLatestTag(Links.GITHUB_RELEASES_API)
             }
 
             val installedPlugins = PLUGINS.mapNotNull { plugin ->
